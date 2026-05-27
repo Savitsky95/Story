@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Турбозаври — Пригоди у чарівному лісі</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2d7a3a;
+    --light-green: #5db866;
+    --yellow: #f7c948;
+    --orange: #f4823a;
+    --red: #e84040;
+    --pink: #f06ca0;
+    --blue: #3a8fdc;
+    --sky: #c8eaff;
+    --brown: #8b5c2a;
+    --cream: #fffbe8;
+    --dark: #1e2d1e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--green);
+    background-image:
+      radial-gradient(circle at 10% 20%, #4aad58 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, #1a5c24 0%, transparent 40%);
+    font-family: 'Nunito', sans-serif;
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* === COVER === */
+  .cover {
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    background: var(--cream);
+    border-radius: 32px;
+    padding: 3rem 2.5rem 2.5rem;
+    box-shadow: 0 12px 50px #00000060, inset 0 2px 0 #fff8;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 18px,
+      rgba(45,122,58,0.06) 18px, rgba(45,122,58,0.06) 36px
+    );
+    pointer-events: none;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 3px 0 #c9a002;
+  }
+  .cover-title {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 8vw, 4.8rem);
+    line-height: 1;
+    color: var(--green);
+    text-shadow: 3px 4px 0 #b6e0bc, 5px 7px 0 #2d7a3a40;
+    margin-bottom: 0.5rem;
+  }
+  .cover-subtitle {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 4vw, 1.6rem);
+    color: var(--orange);
+    margin-bottom: 2rem;
+  }
+
+  /* === Cars scene === */
+  .cars-scene {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin: 1.5rem 0 2rem;
+    flex-wrap: wrap;
+  }
+  .car {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: float 3s ease-in-out infinite;
+  }
+  .car:nth-child(2) { animation-delay: 0.5s; }
+  .car:nth-child(3) { animation-delay: 1s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .car-body {
+    border-radius: 16px 16px 8px 8px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    filter: drop-shadow(0 5px 8px #0003);
+  }
+  .car-label {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: white;
+    background: var(--dark);
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+  .truk .car-body { background: linear-gradient(160deg, #7ac96b, #3a7a2a); width: 80px; height: 56px; }
+  .bul .car-body { background: linear-gradient(160deg, #ff6b6b, #c42020); width: 70px; height: 50px; }
+  .ani .car-body { background: linear-gradient(160deg, #ffaad4, #e0509a); width: 70px; height: 50px; }
+
+  .wheels {
+    display: flex;
+    gap: 18px;
+    margin-top: -8px;
+  }
+  .wheel {
+    width: 22px; height: 22px;
+    background: radial-gradient(circle at 35% 35%, #555, #111);
+    border-radius: 50%;
+    border: 3px solid #666;
+    box-shadow: inset 0 0 0 4px #333;
+  }
+
+  /* === PAGES === */
+  .book {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .page {
+    background: var(--cream);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 8px 36px #00000050;
+    animation: slideUp 0.6s ease both;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .page:nth-child(1) { animation-delay: 0.1s; }
+  .page:nth-child(2) { animation-delay: 0.2s; }
+  .page:nth-child(3) { animation-delay: 0.3s; }
+  .page:nth-child(4) { animation-delay: 0.4s; }
+  .page:nth-child(5) { animation-delay: 0.5s; }
+
+  .page-banner {
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .page-banner.green { background: linear-gradient(100deg, #2d7a3a, #5db866); }
+  .page-banner.orange { background: linear-gradient(100deg, #e84a10, #f4823a); }
+  .page-banner.blue { background: linear-gradient(100deg, #1a6dc2, #3a8fdc); }
+  .page-banner.purple { background: linear-gradient(100deg, #7c3aed, #a855f7); }
+  .page-banner.yellow-b { background: linear-gradient(100deg, #c98b00, #f7c948); }
+
+  .page-num {
+    background: rgba(255,255,255,0.25);
+    color: white;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .page-title {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: white;
+    text-shadow: 0 2px 6px #0004;
+  }
+
+  .page-content {
+    padding: 1.8rem 2rem;
+  }
+
+  .page-text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #2a2a2a;
+  }
+  .page-text p { margin-bottom: 1rem; }
+  .page-text p:last-child { margin-bottom: 0; }
+
+  /* Dialogue lines */
+  .speech {
+    background: white;
+    border-left: 5px solid var(--green);
+    border-radius: 0 14px 14px 0;
+    padding: 0.7rem 1rem;
+    margin: 0.7rem 0;
+    font-style: italic;
+    font-weight: 600;
+    box-shadow: 2px 3px 10px #0001;
+    position: relative;
+  }
+  .speech.pink { border-color: var(--pink); }
+  .speech.blue { border-color: var(--blue); }
+  .speech.red  { border-color: var(--red); }
+  .speech.orange { border-color: var(--orange); }
+
+  /* Scene illustrations (CSS only) */
+  .scene {
+    margin: 1.2rem 0;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 120px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .scene-forest {
+    background: linear-gradient(180deg, var(--sky) 0%, #d4f5c0 60%, #7ec850 100%);
+  }
+  .scene-road {
+    background: linear-gradient(180deg, #c8f0c8 0%, #a0d870 60%, #6abc38 100%);
+  }
+  .scene-picnic {
+    background: linear-gradient(180deg, #ffe8b0 0%, #ffe055 40%, #a0d870 80%, #6abc38 100%);
+  }
+
+  .tree {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tree-top {
+    width: 40px; height: 50px;
+    background: radial-gradient(ellipse, #4db850, #2a7a30);
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 0 4px 12px #00000030;
+  }
+  .tree-trunk {
+    width: 10px; height: 20px;
+    background: linear-gradient(180deg, #8b5c2a, #5c3a14);
+    border-radius: 0 0 4px 4px;
+  }
+  .sun {
+    position: absolute;
+    top: 14px; right: 20px;
+    width: 44px; height: 44px;
+    background: radial-gradient(circle, #ffe555, #ffb800);
+    border-radius: 50%;
+    box-shadow: 0 0 20px #ffcc0080;
+  }
+  .mini-car {
+    position: absolute;
+    bottom: 20px;
+    font-size: 2rem;
+    filter: drop-shadow(2px 3px 5px #0003);
+  }
+  .log {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px; height: 22px;
+    background: linear-gradient(180deg, #c48a4a, #8b5c2a);
+    border-radius: 11px;
+    box-shadow: 0 4px 10px #00000030;
+  }
+
+  /* Question / Activity boxes */
+  .question-box {
+    background: linear-gradient(135deg, #fff8dc, #fff2b0);
+    border: 3px dashed var(--yellow);
+    border-radius: 20px;
+    padding: 1.2rem 1.5rem;
+    margin-top: 1.2rem;
+  }
+  .question-box .qb-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--orange);
+    margin-bottom: 0.6rem;
+  }
+  .question-box p {
+    font-size: 1rem;
+    color: #4a3300;
+    line-height: 1.6;
+  }
+
+  .activity-box {
+    background: linear-gradient(135deg, #e8f4ff, #c8e8ff);
+    border: 3px dashed var(--blue);
+    border-radius: 20px;
+    padding: 1.2rem 1.5rem;
+    margin-top: 1.2rem;
+  }
+  .activity-box .qb-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--blue);
+    margin-bottom: 0.6rem;
+  }
+  .activity-box p {
+    font-size: 1rem;
+    color: #003060;
+    line-height: 1.6;
+  }
+
+  /* Final congrats box */
+  .congrats {
+    background: linear-gradient(135deg, #fffbe0, #fff4c0);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 8px 36px #00000050;
+    max-width: 700px;
+    margin: 0 auto;
+    animation: slideUp 0.6s 0.6s ease both;
+  }
+  .congrats-emoji { font-size: 3.5rem; margin-bottom: 0.5rem; }
+  .congrats-title {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--orange);
+    text-shadow: 2px 3px 0 #f7c948;
+    margin-bottom: 0.5rem;
+  }
+  .congrats p {
+    font-size: 1.05rem;
+    color: #5a3a00;
+    line-height: 1.7;
+  }
+  .stars {
+    font-size: 2rem;
+    letter-spacing: 6px;
+    margin-top: 1rem;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+
+  /* Divider */
+  .divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--yellow), var(--orange), var(--yellow), transparent);
+    border-radius: 2px;
+    margin: 1.4rem 0;
+    opacity: 0.5;
+  }
+
+  /* Responsive */
+  @media (max-width: 520px) {
+    .page-content { padding: 1.3rem 1.2rem; }
+    .page-banner { padding: 1rem 1.2rem; }
+    .page-title { font-size: 1.1rem; }
+    .cover { padding: 2rem 1.3rem; }
+    .cars-scene { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">📖 Дитяча книжка</div>
+  <div class="cover-title">ТУРБОЗАВРИ</div>
+  <div class="cover-subtitle">🌲 Пригоди у чарівному лісі 🌲</div>
+
+  <div class="cars-scene">
+    <div class="car truk">
+      <div class="car-body">🚜</div>
+      <div class="wheels"><div class="wheel"></div><div class="wheel"></div></div>
+      <div class="car-label">ТРАК</div>
+    </div>
+    <div class="car bul">
+      <div class="car-body">🚒</div>
+      <div class="wheels"><div class="wheel"></div><div class="wheel"></div></div>
+      <div class="car-label">БУЛ</div>
+    </div>
+    <div class="car ani">
+      <div class="car-body">🚗</div>
+      <div class="wheels"><div class="wheel"></div><div class="wheel"></div></div>
+      <div class="car-label">АНІ</div>
+    </div>
+  </div>
+
+  <div style="font-size:0.95rem; color:#556; line-height:1.6; max-width:440px; margin:0 auto;">
+    Катруся, Петрик і їхній песик Бублик вирушають у пригоду разом із трьома крутими Турбозаврами. Чи зможуть вони допомогти маленьким лісовим звіряткам?
+  </div>
+</div>
+
+<!-- PAGES -->
+<div class="book">
+
+  <!-- Page 1 -->
+  <div class="page">
+    <div class="page-banner green">
+      <span class="page-num">Сторінка 1</span>
+      <span class="page-title">🌞 Дивний звук у лісі</span>
+    </div>
+    <div class="page-content">
+      <div class="scene scene-forest">
+        <div class="sun"></div>
+        <div class="tree" style="left:30px;"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="tree" style="left:100px;"><div class="tree-top" style="width:55px;height:65px;"></div><div class="tree-trunk"></div></div>
+        <div class="tree" style="right:40px;"><div class="tree-top" style="width:48px;height:58px;"></div><div class="tree-trunk"></div></div>
+        <div class="mini-car" style="left:160px; bottom:16px;">🐶</div>
+      </div>
+      <div class="page-text">
+        <p>Був чудовий сонячний день. Катруся, Петрик та їхній песик Бублик бавилися на галявині біля лісу. Раптом Бублик нашорошив вуха і голосно загавкав:</p>
+        <div class="speech">— Гав-гав!</div>
+        <p>З глибини лісу почувся дивний звук: <strong>«Гррр-бум... Хрусь!»</strong> Це не було схоже на звичайного звіра. Це було схоже на... якусь велику машину!</p>
+        <p>Петрик хитро усміхнувся і дістав свій спеціальний свисток. Він свиснув три рази. За мить кущі розсунулися, і на галявину виїхали три круті машини — і одразу трансформувалися!</p>
+        <div class="speech pink">— Привіт, друзі! — привітно помахала кабіною яскраво-рожева Ані.</div>
+        <div class="speech green">— Хтось кликав на допомогу? — басовито запитав могутній зелений Трак.</div>
+        <div class="speech red">— Ми готові до пригод! — вигукнув швидкий червоний Бул.</div>
+        <p>Турбозаври були в зборі! Катруся розповіла їм про загадковий звук у лісі.</p>
+        <div class="speech blue">— Ну що, команда, розвідаємо, що там? — запропонував Петрик.</div>
+      </div>
+      <div class="question-box">
+        <div class="qb-header">💭 Запитання для дитини</div>
+        <p>Як ти гадаєш, що або хто видає такий загадковий звук у лісі?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page">
+    <div class="page-banner orange">
+      <span class="page-num">Сторінка 2</span>
+      <span class="page-title">🌳 Великий завал</span>
+    </div>
+    <div class="page-content">
+      <div class="scene scene-road">
+        <div class="tree" style="left:10px;"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="tree" style="right:10px;"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="log"></div>
+        <div class="mini-car" style="left:40px; bottom:22px;">🚜</div>
+        <div class="mini-car" style="right:30px; bottom:22px;">🚛</div>
+      </div>
+      <div class="page-text">
+        <p>Команда вирушила вглиб лісу. Попереду біг Бублик, за ним крутили колесами Турбозаври. Звук ставав усе гучнішим: <strong>«Бум! Тук! Ой-ой-ой!»</strong></p>
+        <p>Коли вони вийшли на велику лісову дорогу, то побачили, що сталося. Старий товстий дуб упав прямо посеред шляху і повністю перегородив дорогу. А за деревом стояв маленький синій тракторець. Він ніяк не міг проїхати до тварин на лісову ферму, куди віз смачні хрусткі яблука та свіжу моркву.</p>
+        <div class="speech blue">— Я хотів привезти лісовим звірятам обід, але це дерево занадто важке для мене, — засмучено сказав тракторець.</div>
+        <div class="speech green">— Не хвилюйся, малюку! — вигукнув Трак. — Для Турбозаврів немає нічого неможливого!</div>
+        <p>Трак під'їхав ближче, увімкнув свій потужний ківш і спробував підняти дуб. Але дерево було величезним, а земля під ним — мокрою і слизькою. Колеса Трака почали буксувати на місці.</p>
+        <div class="speech green">— Мені потрібна допомога команди! — крикнув Трак.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page">
+    <div class="page-banner blue">
+      <span class="page-num">Сторінка 3</span>
+      <span class="page-title">⚡ Турбо-трансформація, вперед!</span>
+    </div>
+    <div class="page-content">
+      <div class="page-text">
+        <div class="speech orange">— Бул, Ані, за справу! — скомандував Петрик.</div>
+        <p>Настав час для справжньої магії Турбозаврів. На рахунок три...</p>
+
+        <div style="text-align:center; margin: 1.2rem 0;">
+          <div style="font-family:'Baloo 2',cursive; font-weight:800; font-size:1.8rem; color:var(--blue); text-shadow:2px 3px 0 #aaddff; letter-spacing:2px;">⚡ ТУРБО-ТРАНСФОРМАЦІЯ! ⚡</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p>Разом вигукнули вони і змінилися:</p>
+
+        <div style="display:flex; flex-direction:column; gap:0.8rem; margin: 1rem 0;">
+          <div style="display:flex; align-items:flex-start; gap:12px; background:#e8ffe8; border-radius:14px; padding:0.8rem 1rem;">
+            <span style="font-size:1.8rem;">🟢</span>
+            <span><strong>Трак</strong> міцно уперся своїми величезними гусеницями в землю, перетворившись на супер-екскаватор.</span>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:12px; background:#ffe8e8; border-radius:14px; padding:0.8rem 1rem;">
+            <span style="font-size:1.8rem;">🔴</span>
+            <span><strong>Бул</strong> перетворився на потужний евакуатор із міцним сталевим тросом.</span>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:12px; background:#ffe8f6; border-radius:14px; padding:0.8rem 1rem;">
+            <span style="font-size:1.8rem;">🩷</span>
+            <span><strong>Ані</strong> трансформувалася в легку та спритну підйомну машину з довгою стрілою.</span>
+          </div>
+        </div>
+
+        <p>Бул швидко підбіг і зачепив міцний трос за верхівку впалого дуба. Ані витягнула свою стрілу, щоб підтримувати дерево з іншого боку, а Трак підсунув свій ківш під самий стовбур.</p>
+        <div class="speech pink">— На рахунок три! — скомандувала Катруся. — Один... два... три... Тягніть!</div>
+        <p>Мотори Турбозаврів потужно загули: <strong style="font-size:1.15rem; color:var(--blue);">«Вжжжжжж!»</strong></p>
+      </div>
+      <div class="activity-box">
+        <div class="qb-header">🎯 Завдання для дитини</div>
+        <p>Давай допоможемо Турбозаврам! Погуди голосно, як супер-мотор: <strong>«Вжжжжж!»</strong> — і покажи ручками, як вони сильно тягнуть дерево!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page">
+    <div class="page-banner purple">
+      <span class="page-num">Сторінка 4</span>
+      <span class="page-title">🤝 Справжня команда</span>
+    </div>
+    <div class="page-content">
+      <div class="scene scene-road" style="height:100px;">
+        <div class="tree" style="left:8px;"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="tree" style="right:8px;"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="mini-car" style="left:120px; bottom:16px;">🚜</div>
+        <div class="mini-car" style="left:200px; bottom:16px;">🚛</div>
+        <div class="mini-car" style="left:280px; bottom:16px;">🚗</div>
+      </div>
+      <div class="page-text">
+        <p>Дерево піддалося! Сила трьох Турбозаврів була неймовірною. Вони дружно підняли величезний дуб і акуратно пересунули його на узбіччя, звільнивши дорогу. Лісова стежка знову була абсолютно чистою!</p>
+        <div class="speech blue">— Бі-біп! Дякую вам, Турбозаври! Ви врятували обід для маленьких звірят! — радісно засигналив синій тракторець.</div>
+        <p>Але тут Катруся помітила, що під час роботи Бул трохи застряг колесом у глибокій калюжі. Бул намагався виїхати, але колесо лише крутилося на місці, розбризкуючи бруд навколо.</p>
+        <div class="speech red">— Ой, я, здається, зовсім загруз, — зніяковіло сказав Бул.</div>
+        <p>Тут на допомогу миттєво прийшла Ані. Вона спритно розкрутила свій лебідковий механізм, зачепила Була і за одну секунду витягла його на суху зелену траву.</p>
+        <div class="speech pink">— Один за всіх і всі за одного! — посміхнулася Ані.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 5 -->
+  <div class="page">
+    <div class="page-banner yellow-b">
+      <span class="page-num">Сторінка 5</span>
+      <span class="page-title">🎉 Веселий пікнік</span>
+    </div>
+    <div class="page-content">
+      <div class="scene scene-picnic">
+        <div class="sun"></div>
+        <div class="tree" style="left:14px;"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="tree" style="right:14px;"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="mini-car" style="left:100px; bottom:14px; font-size:1.5rem;">🐿️</div>
+        <div class="mini-car" style="left:165px; bottom:14px; font-size:1.5rem;">🐰</div>
+        <div class="mini-car" style="left:230px; bottom:14px; font-size:1.5rem;">🦔</div>
+      </div>
+      <div class="page-text">
+        <p>Дорога була вільна, і вся компанія разом із синім тракторцем вирушила на лісову галявину. Там на них уже з нетерпінням чекали маленькі білочки, пухнасті зайченята та круглі їжачки. Вони дуже зраділи свіжій моркві та соковитим червоним яблукам!</p>
+        <p>На знак подяки тракторець пригостив Петрика і Катрусю солодким ягідним пирогом, який теж віз із собою. А Турбозаври отримали найкращу нагороду — радісні посмішки своїх друзів.</p>
+        <p>Вони весело відпочивали на сонечку, Бублик ганявся за яскраво-жовтими метеликами, а Турбозаври знову трансформувалися у свої круті машини.</p>
+        <div class="speech orange">— Ми чудово попрацювали сьогодні! — сказав Петрик, поплескавши Трака по зеленій кабіні.</div>
+        <div class="speech green">— Бо коли ми разом — ми справжня супер-сила! — дружно відповіли Турбозаври.</div>
+        <p style="color:#7a5500; font-style:italic;">Сонце почало повільно сідати за дерева. Це був кінець іще одного чудового дня та початок нових цікавих пригод, які чекають попереду!</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /book -->
+
+<!-- CONGRATS -->
+<div class="congrats" style="margin-top:2.5rem;">
+  <div class="congrats-emoji">🏆</div>
+  <div class="congrats-title">ТИ МОЛОДЕЦЬ!</div>
+  <p>Вітаємо! Ти успішно дочитав(-ла) історію до кінця разом із Турбозаврами!</p>
+  <p style="font-weight:700; color:#b87000; margin-top:0.4rem;">Справжній супергерой!</p>
+  <div class="stars">⭐⭐⭐</div>
+</div>
+
+</body>
+</html>
